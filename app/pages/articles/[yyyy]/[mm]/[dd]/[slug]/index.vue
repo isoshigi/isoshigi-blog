@@ -1,0 +1,3 @@
+<template>
+  <ArticleMainContents />
+</template>
