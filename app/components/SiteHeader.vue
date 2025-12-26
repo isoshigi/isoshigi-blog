@@ -9,4 +9,10 @@
 </script>
 
 <template>
+  <header>
+    <h1>isoshigi blog</h1>
+    <nav>
+      <NuxtLink to="/">Home</NuxtLink>
+    </nav>
+  </header>
 </template>

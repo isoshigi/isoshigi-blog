@@ -8,4 +8,7 @@
 </script>
 
 <template>
+  <footer>
+    <p>&copy; 2025 isoshigi blog</p>
+  </footer>
 </template>
