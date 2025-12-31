@@ -1,0 +1,9 @@
+name = "isoshigi-blog"
+compatibility_date = "2025-07-15"
+node_compat = true
+
+[env.production]
+vars = { ENVIRONMENT = "production" }
+
+[env.preview]
+vars = { ENVIRONMENT = "preview" }

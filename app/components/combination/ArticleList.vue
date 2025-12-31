@@ -10,29 +10,34 @@ const props = defineProps<{
   tag?: string
 }>()
 
-const articles = await queryCollection('articles').order('date', 'DESC').all()
-if (articles.length === 0) {
+const { data: articles } = await useAsyncData('articles-list', () => queryCollection('articles').order('date', 'DESC').all())
+if (articles.value && articles.value.length === 0) {
   throw new Error('articles not found')
 }
 
 const filteredArticles = computed(() => {
-  if (!props.tag) return articles
-  return articles.filter(article => article.tags.includes(props.tag!))
+  if (!articles.value) return []
+  if (!props.tag) return articles.value
+  return articles.value.filter(article => article.tags.includes(props.tag!))
 })
 </script>
 
 <template>
-  <section>
-    <h1>{{ tag ? `${tag}の記事` : '最新記事' }}</h1>
-    <ArticleCard
-      v-for="article in filteredArticles"
-      :key="article.path"
-      :path="article.path"
-      :title="article.title"
-      :description="article.description"
-      :date="article.date"
-      :tags="article.tags"
-      :author="article.author"
-    />
+  <section class="space-y-12">
+    <h1 class="font-display text-2xl md:text-4xl font-bold text-white">
+      {{ tag ? `// ${tag}` : '// LATEST_MEMORANDUMS' }}
+    </h1>
+    <div class="space-y-8">
+      <ArticleCard
+        v-for="article in filteredArticles"
+        :key="article.path"
+        :path="article.path"
+        :title="article.title"
+        :description="article.description"
+        :date="article.date"
+        :tags="article.tags"
+        :author="article.author"
+      />
+    </div>
   </section>
 </template>

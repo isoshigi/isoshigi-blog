@@ -1,0 +1,180 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  background-color: #050a07;
+  color: #e0eec0;
+  font-family: 'Noto Sans JP', sans-serif;
+}
+
+/* スキャンラインエフェクト */
+.scanlines::before {
+  content: " ";
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.1) 50%);
+  background-size: 100% 4px;
+  z-index: 50;
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+/* 角切り落としデザイン (Clip Path) */
+.cut-corner {
+  clip-path: polygon(
+    10px 0, 100% 0,
+    100% calc(100% - 10px), calc(100% - 10px) 100%,
+    0 100%, 0 10px
+  );
+}
+.cut-corner-br {
+  clip-path: polygon(
+    0 0, 100% 0,
+    100% calc(100% - 20px), calc(100% - 20px) 100%,
+    0 100%
+  );
+}
+
+/* 点滅アニメーション */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+.animate-blink {
+  animation: blink 2s infinite;
+}
+
+/* スクロールバー */
+::-webkit-scrollbar {
+  width: 8px;
+  background: #0d1f16;
+}
+::-webkit-scrollbar-thumb {
+  background: #142920;
+  border: 1px solid #ccff00;
+}
+
+/* 選択テキスト */
+::selection {
+  background-color: #ccff00;
+  color: #000;
+}
+
+/* Prose styling for ContentRenderer */
+.prose {
+  color: #e0eec0;
+  max-width: none;
+}
+
+.prose h1,
+.prose h2,
+.prose h3,
+.prose h4,
+.prose h5,
+.prose h6 {
+  color: #ccff00;
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 700;
+  margin-top: 1.5em;
+  margin-bottom: 0.5em;
+}
+
+.prose h1 {
+  font-size: 2em;
+  border-bottom: 2px solid #ccff00;
+  padding-bottom: 0.3em;
+}
+
+.prose h2 {
+  font-size: 1.5em;
+  border-bottom: 1px solid #ff6600;
+  padding-bottom: 0.2em;
+}
+
+.prose h3 {
+  font-size: 1.25em;
+}
+
+.prose p {
+  margin-bottom: 1em;
+  line-height: 1.75;
+}
+
+.prose a {
+  color: #ccff00;
+  text-decoration: underline;
+}
+
+.prose a:hover {
+  color: #ff6600;
+}
+
+.prose code {
+  background-color: rgba(204, 255, 0, 0.1);
+  color: #ccff00;
+  padding: 0.2em 0.4em;
+  border-radius: 0.25em;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.875em;
+}
+
+.prose pre {
+  background-color: #0d1f16;
+  border: 1px solid #ccff00;
+  border-radius: 0.5em;
+  padding: 1em;
+  overflow-x: auto;
+}
+
+.prose pre code {
+  background-color: transparent;
+  color: #e0eec0;
+  padding: 0;
+  border-radius: 0;
+}
+
+.prose ul,
+.prose ol {
+  margin-bottom: 1em;
+  padding-left: 1.5em;
+}
+
+.prose li {
+  margin-bottom: 0.25em;
+}
+
+.prose ul li::marker {
+  color: #ccff00;
+}
+
+.prose ol li::marker {
+  color: #ff6600;
+}
+
+.prose blockquote {
+  border-left: 4px solid #ff6600;
+  padding-left: 1em;
+  font-style: italic;
+  color: #8ba695;
+}
+
+.prose img {
+  border-radius: 0.5em;
+  border: 1px solid #ccff00;
+  margin: 1em 0;
+}
+
+.prose hr {
+  border-color: rgba(255, 255, 255, 0.1);
+  margin: 2em 0;
+}
+
+.prose strong {
+  color: #ccff00;
+  font-weight: 700;
+}
