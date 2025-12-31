@@ -3,8 +3,8 @@
 @tailwind utilities;
 
 body {
-  background-color: #050a07;
-  color: #e0eec0;
+  background-color: theme('colors.base-dark');
+  color: theme('colors.text-dim');
   font-family: 'Noto Sans JP', sans-serif;
 }
 
@@ -17,7 +17,7 @@ body {
   left: 0;
   bottom: 0;
   right: 0;
-  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.1) 50%);
+  background: linear-gradient(rgba(5, 10, 7, 0) 50%, rgba(0, 0, 0, 0.1) 50%);
   background-size: 100% 4px;
   z-index: 50;
   pointer-events: none;
@@ -52,22 +52,22 @@ body {
 /* スクロールバー */
 ::-webkit-scrollbar {
   width: 8px;
-  background: #0d1f16;
+  background: theme('colors.base-green');
 }
 ::-webkit-scrollbar-thumb {
-  background: #142920;
-  border: 1px solid #ccff00;
+  background: theme('colors.base-panel');
+  border: 1px solid theme('colors.neon-lime');
 }
 
 /* 選択テキスト */
 ::selection {
-  background-color: #ccff00;
+  background-color: theme('colors.neon-lime');
   color: #000;
 }
 
 /* Prose styling for ContentRenderer */
 .prose {
-  color: #e0eec0;
+  color: theme('colors.text-dim');
   max-width: none;
 }
 
@@ -77,7 +77,7 @@ body {
 .prose h4,
 .prose h5,
 .prose h6 {
-  color: #ccff00;
+  color: theme('colors.neon-lime');
   font-family: 'Orbitron', sans-serif;
   font-weight: 700;
   margin-top: 1.5em;
@@ -86,13 +86,13 @@ body {
 
 .prose h1 {
   font-size: 2em;
-  border-bottom: 2px solid #ccff00;
+  border-bottom: 2px solid theme('colors.neon-lime');
   padding-bottom: 0.3em;
 }
 
 .prose h2 {
   font-size: 1.5em;
-  border-bottom: 1px solid #ff6600;
+  border-bottom: 1px solid theme('colors.accent-orange');
   padding-bottom: 0.2em;
 }
 
@@ -106,17 +106,17 @@ body {
 }
 
 .prose a {
-  color: #ccff00;
+  color: theme('colors.neon-lime');
   text-decoration: underline;
 }
 
 .prose a:hover {
-  color: #ff6600;
+  color: theme('colors.accent-orange');
 }
 
 .prose code {
   background-color: rgba(204, 255, 0, 0.1);
-  color: #ccff00;
+  color: theme('colors.neon-lime');
   padding: 0.2em 0.4em;
   border-radius: 0.25em;
   font-family: 'Share Tech Mono', monospace;
@@ -124,8 +124,8 @@ body {
 }
 
 .prose pre {
-  background-color: #0d1f16;
-  border: 1px solid #ccff00;
+  background-color: theme('colors.base-green');
+  border: 1px solid theme('colors.neon-lime');
   border-radius: 0.5em;
   padding: 1em;
   overflow-x: auto;
@@ -133,7 +133,7 @@ body {
 
 .prose pre code {
   background-color: transparent;
-  color: #e0eec0;
+  color: theme('colors.text-dim');
   padding: 0;
   border-radius: 0;
 }
@@ -149,23 +149,24 @@ body {
 }
 
 .prose ul li::marker {
-  color: #ccff00;
+  color: theme('colors.neon-lime');
 }
 
 .prose ol li::marker {
-  color: #ff6600;
+  color: theme('colors.accent-orange');
 }
 
 .prose blockquote {
-  border-left: 4px solid #ff6600;
+  border-left: 4px solid theme('colors.accent-orange');
   padding-left: 1em;
   font-style: italic;
-  color: #8ba695;
+  color: theme('colors.text-dim');
+  opacity: 0.8;
 }
 
 .prose img {
   border-radius: 0.5em;
-  border: 1px solid #ccff00;
+  border: 1px solid theme('colors.neon-lime');
   margin: 1em 0;
 }
 
@@ -175,6 +176,6 @@ body {
 }
 
 .prose strong {
-  color: #ccff00;
+  color: theme('colors.neon-lime');
   font-weight: 700;
 }
