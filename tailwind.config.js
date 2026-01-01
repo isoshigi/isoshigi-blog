@@ -13,7 +13,7 @@ export default {
         'neon-green': '#39ff14',
         'accent-orange': '#ff6600',
         'alert-red': '#ff3333',
-        'text-dim': '#e0eec0',
+        'text-dim': '#cfcfc0',
       },
       fontFamily: {
         'display': ['"Orbitron"', 'sans-serif'],
