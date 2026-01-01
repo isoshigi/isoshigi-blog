@@ -23,11 +23,12 @@ const filteredArticles = computed(() => {
 </script>
 
 <template>
-  <section class="space-y-12">
-    <h1 class="font-display text-2xl md:text-4xl font-bold text-white">
-      {{ tag ? `// ${tag}` : '// LATEST_MEMORANDUMS' }}
-    </h1>
-    <div class="space-y-8">
+  <section class="space-y-8">
+    <div class="font-mono text-sm text-accent-orange mb-4 uppercase tracking-wide flex items-center justify-center gap-2">
+      <Icon name="i-lucide-file-text" class="w-4 h-4" />
+      {{ tag ? `${tag}` : 'LATEST_MEMORANDUMS' }}
+    </div>
+    <div class="mb-8">
       <ArticleCard
         v-for="article in filteredArticles"
         :key="article.path"

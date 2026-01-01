@@ -37,7 +37,7 @@ useHead({
       <main class="lg:col-span-9">
         <NuxtPage />
       </main>
-      <aside class="lg:col-span-3 lg:sticky lg:top-8 h-fit">
+      <aside class="lg:col-span-3 lg:sticky lg:top-[108px] h-fit">
         <CombinationSiteSidebar />
       </aside>
     </div>
