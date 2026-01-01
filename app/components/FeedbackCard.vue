@@ -13,7 +13,7 @@ defineProps<FeedbackCardProps>()
       feedback
     </div>
     <p class="text-sm text-text-dim leading-relaxed mb-4">
-      この記事を読んで感じたことをシェアしてください
+      この記事の感想・ご意見をお待ちしております。
     </p>
     <a
       :href="shareUrl"
