@@ -33,7 +33,7 @@ useHead({
     <div class="fixed top-0 left-0 w-full h-full scanlines pointer-events-none z-50"></div>
     <NuxtRouteAnnouncer />
     <SiteHeader />
-    <div class="container mx-auto px-4 py-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start flex-1">
+    <div class="container mx-auto px-4 py-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start flex-1 whitespace-pre-line">
       <main class="lg:col-span-9">
         <NuxtPage />
       </main>
