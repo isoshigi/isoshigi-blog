@@ -58,6 +58,15 @@ provide('articleTitle', article.title)
         :bio="person.bio"
         :contacts="person.contacts"
       />
+</div>
+        <div>
+          <div class="font-mono text-sm text-accent-orange mb-4 uppercase tracking-wide flex items-center gap-2">
+            <Icon name="i-lucide-message-circle" class="w-4 h-4" />
+            Feedback
+          </div>
+          <FeedbackCard :share-url="shareUrl" :article-title="article.title" />
+        </div>
+      </div>
     </div>
   </main>
 </template>
